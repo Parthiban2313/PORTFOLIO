@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parthiban P | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Parthiban P — building dynamic and high-performance web experiences.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Particle Canvas Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating Pill Navigation -->
+    <nav class="pill-nav" id="pill-nav">
+        <div class="indicator" id="nav-indicator"></div>
+        <a href="#home" class="active" data-section="home">Home</a>
+        <a href="#skills" data-section="skills">Skills</a>
+        <a href="#assignments" data-section="assignments">Work</a>
+        <a href="#contact" data-section="contact">Contact</a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+        <i data-lucide="menu" style="width:24px;height:24px;"></i>
+    </button>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <button class="mobile-close-btn" id="mobile-close-btn" aria-label="Close menu">&times;</button>
+        <a href="#home" onclick="closeMobileMenu()">Home</a>
+        <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+        <a href="#assignments" onclick="closeMobileMenu()">Work</a>
+        <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badges-container reveal" style="display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap;">
+                        <div class="hero-badge" style="margin-bottom: 0;">
+                            <span class="dot"></span>
+                            Available for Work
+                        </div>
+                        <a href="https://needlesense.netlify.app/" target="_blank" rel="noopener noreferrer" class="hero-badge project-badge" style="margin-bottom: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease;">
+                            <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                            Current Project: NeedleSense
+                        </a>
+                    </div>
+                    <h1 class="reveal">
+                        Hello, I'm<br>
+                        <span class="gradient-text">Parthiban</span>
+                    </h1>
+                    <p class="hero-desc reveal">
+                        I build <strong style="color:#e2e8f0">dynamic</strong> and
+                        <strong style="color:#e2e8f0">high-performance</strong> web experiences
+                        with clean code and modern design.
+                    </p>
+                    <div class="hero-actions reveal">
+                        <a href="#assignments" class="btn-primary">
+                            View Work
+                            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                        </a>
+                        <a href="#contact" class="btn-outline">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="hero-orb">
+                        <div class="hero-orb-inner"></div>
+                        <span class="hero-orb-label">P</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="section-header">
+                <span class="section-label reveal">Skills</span>
+                <h2 class="section-title reveal">My Arsenal</h2>
+                <p class="section-subtitle reveal">Technologies and tools I use to bring ideas to life.</p>
+            </div>
+
+            <div class="marquee-wrapper reveal">
+                <div class="marquee-track" id="marquee-track">
+                    <!-- Skills pills injected by JS (duplicated for seamless loop) -->
+                </div>
+            </div>
+
+            <!-- Skills Columns -->
+            <div class="skills-columns">
+                <div class="glass-card skill-category reveal">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon soft">
+                            <i data-lucide="heart-handshake" style="width:22px;height:22px;"></i>
+                        </div>
+                        <h3>Soft Skills</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="accent soft"></div><span>Effective Communication</span>
+                        </li>
+                        <li>
+                            <div class="accent soft"></div><span>Analysing Skills</span>
+                        </li>
+                        <li>
+                            <div class="accent soft"></div><span>Team Collaboration</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="glass-card skill-category reveal">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon tech">
+                            <i data-lucide="wrench" style="width:22px;height:22px;"></i>
+                        </div>
+                        <h3>Technical Skills</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="accent tech"></div><span>Quality Checking</span>
+                        </li>
+                        <li>
+                            <div class="accent tech"></div><span>Pattern Design</span>
+                        </li>
+                        <li>
+                            <div class="accent tech"></div><span>Project Management</span>
+                        </li>
+                        <li>
+                            <div class="accent tech"></div><span>Product Line Development</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assignments Section -->
+        <section id="assignments" class="section">
+            <div class="section-header">
+                <span class="section-label reveal">Projects</span>
+                <h2 class="section-title reveal">Featured Assignments</h2>
+                <p class="section-subtitle reveal">A collection of my recent projects and experiments.</p>
+            </div>
+
+            <div class="bento-grid" id="bento-grid">
+                <!-- Assignment cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <span class="section-label reveal">Contact</span>
+                <h2 class="section-title reveal">Let's work together</h2>
+                <p class="section-subtitle reveal">Have a project in mind? I'm always open to discussing new ideas.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="reveal">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i data-lucide="mail" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:parthiban.p@example.com">parthiban.p@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div>
+                            <h4>Location</h4>
+                            <span>India</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i data-lucide="clock" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div>
+                            <h4>Timezone</h4>
+                            <span>IST (UTC +5:30)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal" style="padding:36px;">
+                    <form id="contact-form" onsubmit="event.preventDefault(); handleFormSubmit();">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder=" " required>
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" placeholder=" " required></textarea>
+                            <label for="message">Your Message</label>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+                            Send Message
+                            <i data-lucide="send" style="width:18px;height:18px;"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <span class="footer-brand">Parthiban.P</span>
+            <span class="footer-copy">© 2026 Parthiban P. All rights reserved.</span>
+            <div class="footer-socials">
+                <a href="#" aria-label="GitHub"><i data-lucide="github" style="width:18px;height:18px;"></i></a>
+                <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:18px;height:18px;"></i></a>
+                <a href="#" aria-label="Twitter"><i data-lucide="twitter" style="width:18px;height:18px;"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
